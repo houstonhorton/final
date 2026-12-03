@@ -1,0 +1,502 @@
+/* CSS Reset and Base Styles */
+:root {
+    /* Color Palette - 2 Core Colors */
+    --color-primary: #6a20b9;
+    --color-secondary: #90b000;
+
+    /* Derived Colors for Flexibility */
+    --color-background: white;
+    --color-text-dark: black;
+    --color-text-light: white;
+
+    /* Typography */
+    --font-primary: 'Comic Neue', 'Comic Sans MS', cursive;
+
+    /* Spacing System */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Border Radius (the design has none, so these stay unused on purpose) */
+    --radius-sm: 5px;
+    --radius-md: 10px;
+    --radius-lg: 15px;
+
+    /* Line weights from the design */
+    --line-thin: 2px;
+    --line-thick: 4px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    line-height: 1.2;
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-xl);
+    min-height: 100vh;
+}
+
+/* Hides labels visually but keeps them for screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    /* the design leaves a big awkward gap under the title */
+    margin-bottom: 12rem;
+}
+
+h1 {
+    font-size: 4.5rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+}
+
+/* ---------- Form layout ---------- */
+.phone-form {
+    display: grid;
+    grid-template-columns: 20rem 1fr;
+    align-items: start;
+}
+
+/* ---------- Phone # column (vertical, on purpose) ---------- */
+.phone-column {
+    border: none;
+}
+
+.phone-label {
+    font-size: 2rem;
+    margin-bottom: 3.5rem;
+}
+
+.phone-stack {
+    margin-left: 6rem;
+    width: 8rem;
+    border: var(--line-thick) solid var(--color-text-dark);
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.phone-box {
+    width: 4rem;
+    height: 9.25rem;
+    border: var(--line-thick) solid var(--color-text-dark);
+    font-family: inherit;
+    font-size: 1.5rem;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: not-allowed;
+    /* sideways text, because who reads phone numbers left to right */
+    writing-mode: vertical-rl;
+    background: var(--color-background);
+}
+
+/* Submit sits right under the vertical boxes */
+.submit-button {
+    display: block;
+    margin: 1.5rem 0 0 6rem;
+    width: 8rem;
+    height: 3rem;
+    border: var(--line-thin) solid var(--color-text-dark);
+    background: var(--color-background);
+    font-family: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: var(--color-secondary);
+}
+
+.phone-dash {
+    display: block;
+    width: 2rem;
+    height: var(--line-thin);
+    background: var(--color-text-dark);
+}
+
+/* ---------- Keypad ---------- */
+.entry-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4.5rem;
+    min-width: 0;
+}
+
+/* Holds the keypad box plus the runaway D key */
+.keypad-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 2rem;
+    max-width: 100%;
+}
+
+.keypad {
+    flex: 0 1 44rem;
+    min-width: 0;
+    border: var(--line-thick) solid var(--color-text-dark);
+    padding: 3rem 3rem 0.25rem;
+}
+
+.keypad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 10rem));
+    justify-content: space-between;
+    column-gap: 1rem;
+    row-gap: 4rem;
+}
+
+.key {
+    height: 6rem;
+    border: var(--line-thin) solid var(--color-text-dark);
+    background: var(--color-background);
+    font-family: inherit;
+    font-size: 4.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Outside the box, crooked, and sitting a little too low */
+.key-d {
+    flex: none;
+    width: 10rem;
+    transform: translateY(2rem) rotate(-12deg);
+}
+
+.key:hover {
+    border-color: var(--color-primary);
+}
+
+.key:active {
+    background: var(--color-secondary);
+}
+
+.keypad-caption {
+    display: inline-block;
+    font-size: 1.5rem;
+    margin: 1.75rem 0 0 1.5rem;
+    /* disguised as plain text, so nobody notices it's a link */
+    color: inherit;
+    text-decoration: none;
+}
+
+.keypad-caption:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Confirm row ---------- */
+.confirm-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 4rem);
+    max-width: 100%;
+}
+
+.confirm-box {
+    width: 30rem;
+    min-width: 0;
+    flex-shrink: 1;
+    height: 5rem;
+    border: var(--line-thin) solid var(--color-text-dark);
+    font-family: inherit;
+    font-size: 2rem;
+    padding: 0 1rem;
+    text-transform: uppercase;
+    background: var(--color-background);
+    /* you can look, but you can't type */
+    cursor: not-allowed;
+}
+
+.enter-button {
+    width: 12.5rem;
+    height: 3.5rem;
+    border: var(--line-thin) solid var(--color-text-dark);
+    background: var(--color-background);
+    font-family: inherit;
+    font-size: 1.5rem;
+    /* "enter" hugs the right edge, like in the design */
+    text-align: right;
+    padding-right: 1rem;
+    cursor: pointer;
+}
+
+.enter-button:hover {
+    background: var(--color-secondary);
+}
+
+.messed-up {
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: clamp(3rem, 4vw, 4.5rem);
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.messed-up:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* ---------- Result line at the bottom ---------- */
+.result {
+    margin-top: 4rem;
+    font-size: 2rem;
+}
+
+.result-number {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* ---------- Red flash for invalid input ----------
+   Add the class "flash-invalid" to <body> to trigger it.
+   To flash again, remove the class first, then add it back. */
+@keyframes flash-red {
+    0%, 50%, 100% { background-color: var(--color-background); }
+    25%, 75%      { background-color: red; }
+}
+
+body.flash-invalid {
+    animation: flash-red 0.6s linear;
+}
+
+/* =====================================================
+   Medium screens (1200px and below)
+   Same layout, just everything shrinks to fit.
+   ===================================================== */
+@media (max-width: 1200px) {
+    h1 {
+        font-size: 3rem;
+    }
+
+    .site-header {
+        margin-bottom: 6rem;
+    }
+
+    .phone-form {
+        grid-template-columns: 13rem 1fr;
+    }
+
+    .phone-label {
+        font-size: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .phone-stack {
+        margin-left: 3rem;
+        width: 6.5rem;
+        padding: 1.5rem 1.25rem;
+    }
+
+    .phone-box {
+        width: 3.5rem;
+        height: 8rem;
+    }
+
+    .submit-button {
+        margin-left: 3rem;
+        width: 6.5rem;
+        height: 2.75rem;
+        font-size: 1.1rem;
+    }
+
+    .result {
+        margin-top: 3rem;
+        font-size: 1.5rem;
+    }
+
+    .entry-area {
+        gap: 3rem;
+    }
+
+    .keypad {
+        flex-basis: 34rem;
+        padding: 2.25rem 2.25rem 0.25rem;
+    }
+
+    .keypad-grid {
+        grid-template-columns: repeat(3, minmax(0, 8rem));
+        row-gap: 3rem;
+    }
+
+    .key {
+        height: 5rem;
+        font-size: 3.5rem;
+    }
+
+    .key-d {
+        width: 8rem;
+    }
+
+    .keypad-caption {
+        font-size: 1.25rem;
+        margin-top: 1.25rem;
+    }
+
+    .confirm-row {
+        gap: 2rem;
+    }
+
+    .confirm-box {
+        width: 20rem;
+        height: 4rem;
+        font-size: 1.5rem;
+    }
+
+    .enter-button {
+        width: 9rem;
+        height: 3rem;
+        font-size: 1.25rem;
+    }
+
+    .messed-up {
+        font-size: 3rem;
+        margin-left: 0;
+    }
+}
+
+/* =====================================================
+   Small screens (400px and below)
+   Everything stacks into one column.
+   ===================================================== */
+@media (max-width: 400px) {
+    body {
+        padding: var(--spacing-md);
+    }
+
+    h1 {
+        font-size: 1.75rem;
+    }
+
+    .site-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .phone-form {
+        grid-template-columns: 1fr;
+        row-gap: 2.5rem;
+    }
+
+    .phone-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .phone-label {
+        font-size: 1.25rem;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+
+    .phone-stack {
+        margin-left: 0;
+        width: 5rem;
+        padding: 1rem 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .phone-box {
+        width: 2.75rem;
+        height: 6.5rem;
+        font-size: 1.1rem;
+    }
+
+    .phone-dash {
+        width: 1.25rem;
+    }
+
+    .submit-button {
+        margin: 1rem auto 0;
+        width: 5rem;
+        height: 2.5rem;
+        font-size: 1rem;
+    }
+
+    .result {
+        margin-top: 2rem;
+        font-size: 1.25rem;
+    }
+
+    .entry-area {
+        padding-left: 0;
+        align-items: stretch;
+        gap: 2rem;
+    }
+
+    /* No room beside the box, so D hangs off the bottom right */
+    .keypad-wrap {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.5rem;
+    }
+
+    .keypad {
+        flex: none;
+        width: 100%;
+        padding: 1.25rem 1rem 0.25rem;
+    }
+
+    .keypad-grid {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 0.75rem;
+        row-gap: 1.5rem;
+    }
+
+    .key {
+        height: 3.5rem;
+        font-size: 2.25rem;
+    }
+
+    .key-d {
+        width: 30%;
+        transform: translateY(0.25rem) rotate(-12deg);
+    }
+
+    .keypad-caption {
+        font-size: 1rem;
+        margin: 0.75rem 0 0 0.25rem;
+    }
+
+    .confirm-row {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .confirm-box {
+        width: 100%;
+        height: 3.25rem;
+        font-size: 1.25rem;
+    }
+
+    .enter-button {
+        width: 8rem;
+        height: 2.5rem;
+        font-size: 1.1rem;
+    }
+
+    .messed-up {
+        font-size: 2rem;
+    }
+}

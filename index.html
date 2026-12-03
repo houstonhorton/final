@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Number Entering Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>PHONE NUMBER ENTERING WEBSITE <span class="emoji" aria-hidden="true">😎📞</span></h1>
+    </header>
+
+    <main>
+        <form class="phone-form" id="phone-form" action="#" method="get">
+
+            <!-- Left column: the phone number, stacked vertically (on purpose).
+                 These are read-only: the only way in is through the keypad + enter. -->
+            <fieldset class="phone-column">
+                <legend class="phone-label">Phone #=</legend>
+
+                <div class="phone-stack">
+                    <label class="visually-hidden" for="area">Area code</label>
+                    <input class="phone-box" id="area" name="area" type="text"
+                           data-digits="3" readonly tabindex="-1">
+
+                    <span class="phone-dash" aria-hidden="true"></span>
+
+                    <label class="visually-hidden" for="prefix">Prefix</label>
+                    <input class="phone-box" id="prefix" name="prefix" type="text"
+                           data-digits="3" readonly tabindex="-1">
+
+                    <span class="phone-dash" aria-hidden="true"></span>
+
+                    <label class="visually-hidden" for="line">Line number</label>
+                    <input class="phone-box" id="line" name="line" type="text"
+                           data-digits="4" readonly tabindex="-1">
+                </div>
+
+                <!-- Shows the number in digits next to "Your Phone #:" -->
+                <button class="submit-button" id="submit-button" type="submit">submit</button>
+            </fieldset>
+
+            <!-- Right side: the keypad and the entry row -->
+            <div class="entry-area">
+                <div class="keypad-wrap">
+                <section class="keypad" aria-label="Roman numeral keypad">
+                    <div class="keypad-grid">
+                        <button class="key" type="button" data-numeral="V">v</button>
+                        <button class="key" type="button" data-numeral="M">m</button>
+                        <button class="key" type="button" data-numeral="I">i</button>
+                        <button class="key" type="button" data-numeral="L">l</button>
+                        <button class="key" type="button" data-numeral="C">c</button>
+                        <button class="key" type="button" data-numeral="X">x</button>
+                    </div>
+                    <a class="keypad-caption" href="https://en.wikipedia.org/wiki/Roman_numerals"
+                       target="_blank" rel="noopener">Roman numerals for dummies</a>
+                </section>
+
+                <!-- The D key escaped the keypad. Nobody knows why. -->
+                <button class="key key-d" type="button" data-numeral="D">d</button>
+                </div>
+
+                <div class="confirm-row">
+                    <!-- Read-only so the keypad is the only way to type -->
+                    <label class="visually-hidden" for="numeral-entry">Roman numeral entry</label>
+                    <input class="confirm-box" id="numeral-entry" name="numeral-entry" type="text"
+                           readonly tabindex="-1">
+
+                    <!-- Sends the numeral to the next empty phone box (if it fits) -->
+                    <button class="enter-button" id="enter-button" type="button">enter</button>
+
+                    <!-- Clears the whole form, including the result line -->
+                    <button class="messed-up" type="reset">i messed up</button>
+                </div>
+            </div>
+
+        </form>
+
+        <p class="result">
+            Your Phone #:
+            <output class="result-number" id="phone-output" form="phone-form"
+                    for="area prefix line"></output>
+        </p>
+    </main>
+    <script src = "script.js"></script>
+</body>
+</html>
