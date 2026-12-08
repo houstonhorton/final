@@ -54,17 +54,55 @@ function dValue() {
     document.getElementById("numeral-entry").value += "d";
 }
 
-const enterButton = document.getElementById("enter-button")
 
+let finalRN;
+
+const enterButton = document.getElementById("enter-button")
 enterButton.addEventListener("click", sendValue)
 
 function sendValue() {
-    var romNum = document.getElementById("numeral-entry").value
-    let number = 0;
+    let romNum = document.getElementById("numeral-entry").value;
+    let number;
+    let temp = [];
+    console.log("romNum: " + romNum);
     for (let i = 0; i < romNum.length; i++) {
         number = getValue(romNum.charAt(i));
+        temp.push(number);
     }
-    document.getElementById("area").value = number;
+    number = makeNum(temp);
+    
+    if ((document.getElementById("area").value == "") && (number < 1000 && number > 99)) {
+        document.getElementById("area").value = romNum;
+        finalRN = "(" + number + ") ";
+        romNum = document.getElementById("numeral-entry").value = "";
+    } else if ((document.getElementById("prefix").value == "") && (number < 1000 && number > 99)) {
+        document.getElementById("prefix").value = romNum;
+        finalRN += number + " ";
+        romNum = document.getElementById("numeral-entry").value = "";
+    } else if ((document.getElementById("line").value == "") && (number < 10000 && number > 999)) {
+        document.getElementById("line").value = romNum;
+        finalRN += "- " + number;
+        romNum = document.getElementById("numeral-entry").value = "";
+    } else {
+        finalRN = "";
+        romNum = document.getElementById("numeral-entry").value = "";
+    }
+        
+        
+}
+
+const submitButton = document.getElementById("submit-button")
+submitButton.addEventListener("click", submitValue)
+
+function submitValue () {
+    document.getElementById("phone-output").value = finalRN;
+}
+
+const finalSubmitButton = document.getElementById("final-submit")
+finalSubmitButton.addEventListener("click", finalValue)
+
+function finalValue () {
+    alert("Phone # Confirmed: " + finalRN);
 }
 
 function getValue(x) {
@@ -84,4 +122,27 @@ function getValue(x) {
     } else if (x == "m") {
         num = 1000;
     }
+    return num;
 }
+
+function makeNum(array) {
+    
+    let num = 0;
+    let total = 0;
+    console.log("array: " + array);
+    for (let i = 0; i < array.length; i++) {
+        if (array[i + 1] <= array[i] || !(array[i+1])) {
+            num = array[i];
+            total += num;
+        } else {
+            num = array[i+1]-array[i];
+            total += num;
+            i++;
+        }
+    }
+    return total;
+}
+
+
+
+// second submit after confirming number is correct and have alert pop up showing number entered

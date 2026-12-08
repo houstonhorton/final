@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phone Number Entering Website</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="main.css">
 </head>
 
@@ -40,14 +37,10 @@
                     <input class="phone-box" id="line" name="line" type="text"
                            data-digits="4" readonly tabindex="-1">
                 </div>
-
-                <!-- Shows the number in digits next to "Your Phone #:" -->
-                <button class="submit-button" id="submit-button" type="submit">submit</button>
             </fieldset>
 
-            <!-- Right side: the keypad and the entry row -->
-            <div class="entry-area">
-                <div class="keypad-wrap">
+            <!-- The keypad: numerals inscribed on a scroll -->
+            <div class="keypad-wrap">
                 <section class="keypad" aria-label="Roman numeral keypad">
                     <div class="keypad-grid">
                         <button class="key" type="button" data-numeral="V">v</button>
@@ -57,36 +50,65 @@
                         <button class="key" type="button" data-numeral="C">c</button>
                         <button class="key" type="button" data-numeral="X">x</button>
                     </div>
-                    <a class="keypad-caption" href="https://en.wikipedia.org/wiki/Roman_numerals"
-                       target="_blank" rel="noopener">Roman numerals for dummies</a>
                 </section>
 
                 <!-- The D key escaped the keypad. Nobody knows why. -->
                 <button class="key key-d" type="button" data-numeral="D">d</button>
-                </div>
+            </div>
 
-                <div class="confirm-row">
-                    <!-- Read-only so the keypad is the only way to type -->
-                    <label class="visually-hidden" for="numeral-entry">Roman numeral entry</label>
-                    <input class="confirm-box" id="numeral-entry" name="numeral-entry" type="text"
-                           readonly tabindex="-1">
+            <div class="confirm-row">
+                <!-- Read-only so the keypad is the only way to type -->
+                <label class="visually-hidden" for="numeral-entry">Roman numeral entry</label>
+                <input class="confirm-box" id="numeral-entry" name="numeral-entry" type="text"
+                       readonly tabindex="-1">
 
-                    <!-- Sends the numeral to the next empty phone box (if it fits) -->
-                    <button class="enter-button" id="enter-button" type="button">enter</button>
+                <!-- Sends the numeral to the next empty phone box (if it fits) -->
+                <button class="enter-button" id="enter-button" type="button">enter</button>
 
-                    <!-- Clears the whole form, including the result line -->
-                    <button class="messed-up" type="reset">i messed up</button>
-                </div>
+                <!-- Clears the whole form, including the "Is this right??" number -->
+                <button class="messed-up" type="reset">i messed up</button>
+            </div>
+
+            <!-- Bottom row: submit shows the number in digits, final submit confirms it -->
+            <div class="check-row">
+                <!-- type="button" so it never submits or reloads the page; script.js handles the click -->
+                <button class="submit-button" id="submit-button" type="button">submit</button>
+
+                <p class="check-text">
+                    Is this right??
+                    <output class="result-number" id="phone-output" for="area prefix line"></output>
+                </p>
+
+                <button class="final-submit" id="final-submit" type="button">Final submit</button>
             </div>
 
         </form>
-
-        <p class="result">
-            Your Phone #:
-            <output class="result-number" id="phone-output" form="phone-form"
-                    for="area prefix line"></output>
-        </p>
     </main>
-    <script src = "script.js"></script>
+
+    <!-- Bottom right corner: opens the cheat sheet (no JavaScript needed, this uses the popover attribute) -->
+    <button class="cheat-button" type="button" popovertarget="cheat-sheet">Roman numerals for dummies</button>
+
+    <!-- Full-screen cheat sheet. Covers everything until you press Esc or the tiny "escape" button. -->
+    <div class="cheat-sheet" id="cheat-sheet" popover>
+        <div class="cheat-scroll">
+            <h2>Roman Numerals for Dummies</h2>
+
+            <table class="cheat-table">
+                <tbody>
+                    <tr><th scope="row">I</th><td>1</td><th scope="row">C</th><td>100</td></tr>
+                    <tr><th scope="row">V</th><td>5</td><th scope="row">D</th><td>500</td></tr>
+                    <tr><th scope="row">X</th><td>10</td><th scope="row">M</th><td>1000</td></tr>
+                    <tr><th scope="row">L</th><td>50</td><td colspan="2"></td></tr>
+                </tbody>
+            </table>
+
+            <p class="cheat-rule">Bigger before smaller: add them. <span>VI = 6</span></p>
+            <p class="cheat-rule">Smaller before bigger: subtract it. <span>IV = 4, XC = 90, CM = 900</span></p>
+        </div>
+
+        <button class="cheat-close" type="button" popovertarget="cheat-sheet" popovertargetaction="hide">escape</button>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
